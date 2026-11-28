@@ -2597,7 +2597,7 @@ a.people-name {
 
 .music-jump-nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 180px));
+  grid-template-columns: repeat(4, minmax(0, 180px));
   justify-content: center;
   gap: clamp(0.65rem, 2vw, 1rem);
   width: 100%;
@@ -2915,6 +2915,121 @@ a.people-name {
   }
 }
 
+.music-media-group {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+  }
+}
+
+.music-media-list {
+  border-top: 1px solid var(--hn-border);
+}
+
+.music-media-item {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 0.27fr) minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  padding: 1.15rem 0.9rem;
+  border-bottom: 1px solid var(--hn-border);
+  transition: background 0.2s var(--hn-ease);
+
+  &:hover,
+  &:focus-within {
+    background: color-mix(in srgb, var(--music-gold) 7%, transparent);
+
+    .music-media-item__source-link i {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.music-media-item__meta,
+.music-media-item__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.music-media-item__meta {
+  gap: 0.2rem;
+  font-family: var(--hn-sans);
+  font-size: 0.69rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  span {
+    color: var(--hn-faint);
+  }
+
+  strong {
+    color: var(--music-gold);
+    font-weight: 700;
+  }
+}
+
+.music-media-item__copy {
+  gap: 0.35rem;
+
+  > span:last-child {
+    color: var(--hn-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+}
+
+.music-media-item__title {
+  color: var(--hn-text) !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none !important;
+
+  &:hover {
+    color: var(--music-gold) !important;
+  }
+}
+
+.music-media-item__inline-link {
+  color: var(--music-gold) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    color: var(--hn-text) !important;
+  }
+}
+
+.music-media-item__source-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  color: var(--music-gold) !important;
+  text-decoration: none !important;
+
+  i {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    transition: transform 0.2s var(--hn-ease);
+  }
+}
+
+.music-media-item__title,
+.music-media-item__inline-link,
+.music-media-item__source-link {
+  &:focus-visible {
+    outline: 2px solid var(--music-gold);
+    outline-offset: 2px;
+  }
+}
+
 @media (max-width: 900px) {
   .music-grid--performances,
   .music-grid--projects {
@@ -2923,6 +3038,10 @@ a.people-name {
 }
 
 @media (max-width: 800px) {
+  .music-jump-nav {
+    grid-template-columns: repeat(2, minmax(0, 180px));
+  }
+
   .music-instrument {
     width: min(34%, 220px);
     margin-left: 1.75rem;
@@ -2940,6 +3059,27 @@ a.people-name {
 
   .music-outreach-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .music-media-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
+
+    > .music-media-item__source-link {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+
+  .music-media-item__meta {
+    grid-column: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+  }
+
+  .music-media-item__copy {
+    grid-column: 1;
   }
 
   .music-portrait {
@@ -2969,12 +3109,6 @@ a.people-name {
 @media (max-width: 520px) {
   .music-jump-nav {
     grid-template-columns: repeat(2, minmax(0, 180px));
-  }
-
-  .music-jump-link:last-child {
-    grid-column: 1 / -1;
-    width: min(100%, 180px);
-    justify-self: center;
   }
 }
 
