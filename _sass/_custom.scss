@@ -2916,12 +2916,21 @@ a.people-name {
 }
 
 .music-media-group {
+  --music-media-accent: var(--music-gold);
   margin-top: clamp(2rem, 4vw, 2.75rem);
 
   h3 {
-    margin: 0 0 0.75rem;
-    font-size: 1.05rem;
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.2rem, 2vw, 1.35rem);
   }
+}
+
+.music-media-group--concerts {
+  --music-media-accent: var(--area-resilience);
+}
+
+.music-media-group--writing {
+  --music-media-accent: var(--area-optimization);
 }
 
 .music-media-grid {
@@ -2936,13 +2945,14 @@ a.people-name {
 }
 
 .music-media-card {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
   padding: 1rem 1.05rem 0.9rem;
   background: var(--hn-surface);
   border: 1px solid var(--hn-border);
-  border-top: 3px solid var(--music-gold);
+  border-top: 3px solid var(--music-media-accent);
   border-radius: var(--hn-radius);
   box-shadow: var(--hn-shadow);
   transition:
@@ -2953,12 +2963,16 @@ a.people-name {
   &:focus-within {
     box-shadow: var(--hn-shadow-hover);
     transform: translateY(-2px);
+
+    .music-media-card__title a {
+      color: var(--music-media-accent) !important;
+    }
   }
 }
 
 .music-media-card__outlet {
   margin: 0 0 0.4rem;
-  color: var(--music-gold);
+  color: var(--music-media-accent);
   font-family: var(--hn-sans);
   font-size: 0.66rem;
   font-weight: 700;
@@ -2978,8 +2992,15 @@ a.people-name {
     color: var(--hn-text) !important;
     text-decoration: none !important;
 
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
     &:hover {
-      color: var(--music-gold) !important;
+      color: var(--music-media-accent) !important;
     }
   }
 }
@@ -2991,7 +3012,9 @@ a.people-name {
   line-height: 1.48;
 
   a {
-    color: var(--music-gold) !important;
+    position: relative;
+    z-index: 2;
+    color: var(--music-media-accent) !important;
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -3013,8 +3036,10 @@ a.people-name {
   font-size: 0.75rem;
 
   a {
+    position: relative;
+    z-index: 2;
     margin-left: auto;
-    color: var(--music-gold) !important;
+    color: var(--music-media-accent) !important;
     font-size: 0.9rem;
     text-decoration: none !important;
   }
@@ -3024,7 +3049,7 @@ a.people-name {
 .music-media-card__summary a,
 .music-media-card__meta a {
   &:focus-visible {
-    outline: 2px solid var(--music-gold);
+    outline: 2px solid var(--music-media-accent);
     outline-offset: 2px;
   }
 }
