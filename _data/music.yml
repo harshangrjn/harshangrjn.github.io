@@ -109,38 +109,6 @@ projects:
 
 media_features:
   features:
-    - title: Interview with Harsha Nagarajan
-      outlet: Aggie Radio Network
-      date: March 2013
-      description: >
-        A Q&A conversation about Carnatic music, performance, and
-        building a community for Indian classical arts at Texas A&M.
-      url: https://newspaper.library.tamu.edu/lccn/sn84009780/2013-03-01/ed-1/seq-28.pdf
-
-    - title: "IndianRaga: Hitting the Right Notes"
-      outlet: Business Standard
-      date: March 2013
-      description: >
-        A feature on IndianRaga that includes my perspective on the challenges
-        facing aspiring Indian classical musicians.
-      url: https://www.business-standard.com/article/companies/indianraga-hitting-the-right-notes-113030400015_1.html
-
-    - title: Online Portal for Indian Classical Music
-      outlet: Hindustan Times
-      date: September 2013
-      description: >
-        A profile of the inaugural IndianRaga Fellows, with reflections on how
-        ragas communicate moods and emotions.
-      url: https://www.hindustantimes.com/music/online-portal-for-indian-classical-music/story-snoHwqFQPM8pFNN3ZJpSoI.html
-
-    - title: IndianRaga Fellowship
-      outlet: The Hindu
-      date: September 2013
-      description: >
-        The announcement of IndianRaga Fellows and the Fellowship showcase 
-        at New York City's Drive East festival.
-      url: https://www.thehindu.com/features/friday-review/music/indianraga-fellowship-a-fusion-of-music-contest-and-academic-scholarship-says-cofounder/article5119924.ece
-
     - title: The Making of “Sunsets”
       outlet: The Tech Panda
       date: November 2013
@@ -150,7 +118,47 @@ media_features:
       description_after: during the 2013 IndianRaga Fellowship.
       url: https://thetechpanda.com/making-sunsets-indianraga-fellowship-2013/16161/
 
+    - title: IndianRaga Fellowship
+      outlet: The Hindu
+      date: September 2013
+      description: >
+        The announcement of IndianRaga Fellows and the Fellowship showcase
+        at New York City's Drive East festival.
+      url: https://www.thehindu.com/features/friday-review/music/indianraga-fellowship-a-fusion-of-music-contest-and-academic-scholarship-says-cofounder/article5119924.ece
+
+    - title: Online Portal for Indian Classical Music
+      outlet: Hindustan Times
+      date: September 2013
+      description: >
+        A profile of the inaugural IndianRaga Fellows, with reflections on how
+        ragas communicate moods and emotions.
+      url: https://www.hindustantimes.com/music/online-portal-for-indian-classical-music/story-snoHwqFQPM8pFNN3ZJpSoI.html
+
+    - title: "IndianRaga: Hitting the Right Notes"
+      outlet: Business Standard
+      date: March 2013
+      description: >
+        A feature on IndianRaga that includes my perspective on the challenges
+        facing aspiring Indian classical musicians.
+      url: https://www.business-standard.com/article/companies/indianraga-hitting-the-right-notes-113030400015_1.html
+
+    - title: Interview with Harsha Nagarajan
+      outlet: Aggie Radio Network
+      date: March 2013
+      description: >
+        A Q&A conversation about Carnatic music, performance, and
+        building a community for Indian classical arts at Texas A&M.
+      url: https://newspaper.library.tamu.edu/lccn/sn84009780/2013-03-01/ed-1/seq-28.pdf
+
   concerts:
+    - title: Vocal Concert at Texas A&M
+      outlet: Spicmacay TAMU
+      date: April 2018
+      description: >
+        A concert organized in memory of Prof. Mysore Mohan of the Texas A&M
+        Department of Chemistry, one of the co-founders of SPICMACAY at Texas A&M.
+      url: https://carnaticamerica.com/event/vocal-concert-641/
+
     - title: Narahari Teertha Swami Aradhana
       outlet: Avadhoota Datta Peetham
       date: August 2015
@@ -160,15 +168,15 @@ media_features:
         Sachchidananda Swamiji.
       url: https://www.dattapeetham.org/events/2015/narahari-teertha-swami-aradhana-in-hanuman-temple-frisco
 
-    - title: Vocal Concert at Texas A&M
-      outlet: Spicmacay TAMU
-      date: April 2018
-      description: >
-        A concert organized in memory of Prof. Mysore Mohan of the Texas A&M
-        Department of Chemistry, one of the co-founders of SPICMACAY at Texas A&M.
-      url: https://carnaticamerica.com/event/vocal-concert-641/
-
   writing:
+    - title: "Raga for Starters: A Journey into Indian Classical Music"
+      outlet: 3 Cups of Tea · Santa Fe
+      date: September 2025
+      description: >
+        Presentation slides introducing the melodic, rhythmic, and improvisational
+        foundations of Indian classical music.
+      url: /pdf/classical_music_slides.pdf
+
     - title: Ragas Immortalized by Tyagaraja
       outlet: SRUTI
       date: April 2013

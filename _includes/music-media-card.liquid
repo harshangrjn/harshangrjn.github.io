@@ -1,0 +1,25 @@
+{% assign item = include.item %}
+<article class="music-media-card">
+  <p class="music-media-card__outlet">{{ item.outlet }}</p>
+  <h4 class="music-media-card__title">
+    <a href="{{ item.url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+  </h4>
+  <p class="music-media-card__summary">
+    {% if item.inline_url %}
+      {{ item.description_before }}
+      <a href="{{ item.inline_url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ item.inline_title }}</a>
+      {{ item.description_after }}
+    {% else %}
+      {{ item.description }}
+    {% endif %}
+  </p>
+  <p class="music-media-card__meta">
+    <span>{{ item.date }}</span>
+    <a
+      href="{{ item.url | relative_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Read {{ item.title }} at {{ item.outlet }}"
+    >&#8599;</a>
+  </p>
+</article>

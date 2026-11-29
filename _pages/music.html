@@ -247,132 +247,33 @@ description: Carnatic music performances and creative projects by Harsha Nagaraj
   </header>
 
   <p class="music-section__intro">
-    Selected conversations, features, concert reports, and writing that trace my work as a
-    Carnatic vocalist, collaborator, teacher, and advocate for Indian classical music.
+    Selected conversations, media features, concert reports, and writing that traces my work as a
+    Carnatic classical musician.
   </p>
 
   <div class="music-media-group">
     <h3>Features &amp; Projects</h3>
-    <div class="music-media-list">
+    <div class="music-media-grid">
       {% for item in site.data.music.media_features.features %}
-        <article class="music-media-item">
-          <span class="music-media-item__meta">
-            <span>{{ item.date }}</span>
-            <strong>{{ item.outlet }}</strong>
-          </span>
-          <span class="music-media-item__copy">
-            <a class="music-media-item__title" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-              {{ item.title }}
-            </a>
-            {% if item.inline_url %}
-              <span>
-                {{ item.description_before }}
-                <a
-                  class="music-media-item__inline-link"
-                  href="{{ item.inline_url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >{{ item.inline_title }}</a>
-                {{ item.description_after }}
-              </span>
-            {% else %}
-              <span>{{ item.description }}</span>
-            {% endif %}
-          </span>
-          <a
-            class="music-media-item__source-link"
-            href="{{ item.url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Read {{ item.title }} at {{ item.outlet }}"
-          >
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </article>
+        {% include music-media-card.liquid item=item %}
       {% endfor %}
     </div>
   </div>
 
   <div class="music-media-group">
     <h3>Concert Coverage</h3>
-    <div class="music-media-list">
+    <div class="music-media-grid music-media-grid--two">
       {% for item in site.data.music.media_features.concerts %}
-        <article class="music-media-item">
-          <span class="music-media-item__meta">
-            <span>{{ item.date }}</span>
-            <strong>{{ item.outlet }}</strong>
-          </span>
-          <span class="music-media-item__copy">
-            <a class="music-media-item__title" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-              {{ item.title }}
-            </a>
-            {% if item.inline_url %}
-              <span>
-                {{ item.description_before }}
-                <a
-                  class="music-media-item__inline-link"
-                  href="{{ item.inline_url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >{{ item.inline_title }}</a>
-                {{ item.description_after }}
-              </span>
-            {% else %}
-              <span>{{ item.description }}</span>
-            {% endif %}
-          </span>
-          <a
-            class="music-media-item__source-link"
-            href="{{ item.url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Read {{ item.title }} at {{ item.outlet }}"
-          >
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </article>
+        {% include music-media-card.liquid item=item %}
       {% endfor %}
     </div>
   </div>
 
   <div class="music-media-group">
-    <h3>Selected Writing</h3>
-    <div class="music-media-list">
+    <h3>Writing &amp; Presentations</h3>
+    <div class="music-media-grid music-media-grid--two">
       {% for item in site.data.music.media_features.writing %}
-        <article class="music-media-item">
-          <span class="music-media-item__meta">
-            <span>{{ item.date }}</span>
-            <strong>{{ item.outlet }}</strong>
-          </span>
-          <span class="music-media-item__copy">
-            <a class="music-media-item__title" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-              {{ item.title }}
-            </a>
-            {% if item.inline_url %}
-              <span>
-                {{ item.description_before }}
-                <a
-                  class="music-media-item__inline-link"
-                  href="{{ item.inline_url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >{{ item.inline_title }}</a>
-                {{ item.description_after }}
-              </span>
-            {% else %}
-              <span>{{ item.description }}</span>
-            {% endif %}
-          </span>
-          <a
-            class="music-media-item__source-link"
-            href="{{ item.url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Read {{ item.title }} at {{ item.outlet }}"
-          >
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </a>
-        </article>
+        {% include music-media-card.liquid item=item %}
       {% endfor %}
     </div>
   </div>
