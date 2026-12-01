@@ -40,6 +40,7 @@ description: Complete publication list of Harsha Nagarajan, searchable and filte
     <button type="button" class="filter-chip is-active" data-filter-type="all" aria-pressed="true">All</button>
     <button type="button" class="filter-chip" data-filter-type="journal" aria-pressed="false">Journal</button>
     <button type="button" class="filter-chip" data-filter-type="conference" aria-pressed="false">Conference</button>
+    <button type="button" class="filter-chip" data-filter-type="astar" aria-pressed="false">A*/ML Conference</button>
     <button type="button" class="filter-chip" data-filter-type="review" aria-pressed="false">Under review</button>
     <button type="button" class="filter-chip" data-filter-type="report" aria-pressed="false">Reports &amp; other</button>
   </div>
@@ -48,6 +49,7 @@ description: Complete publication list of Harsha Nagarajan, searchable and filte
     Showing <span id="pub-count">{% bibliography_count %}</span> of {% bibliography_count %} ·
     <span id="pub-journal-count">{% bibliography_count --query @*[pubtype=journal] %}</span> journal articles ·
     <span id="pub-conference-count">{% bibliography_count --query @*[pubtype=conference] %}</span> conference papers ·
+    <span id="pub-icore-count">{% bibliography_count --query @*[icore=astar] %}</span> A*/ML Conference papers ·
     <span id="pub-review-count">{% bibliography_count --query @*[pubtype=review] %}</span> under review ·
     <span id="pub-report-count">{% bibliography_count --query @*[pubtype=report] %}</span> technical reports
   </p>

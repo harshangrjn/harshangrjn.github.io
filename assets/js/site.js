@@ -50,6 +50,7 @@
       review: document.getElementById("pub-review-count"),
       report: document.getElementById("pub-report-count"),
     };
+    var icoreCountEl = document.getElementById("pub-icore-count");
     var areaChips = Array.prototype.slice.call(document.querySelectorAll("[data-filter-area]"));
     var typeChips = Array.prototype.slice.call(document.querySelectorAll("[data-filter-type]"));
     var areaMembers = {};
@@ -71,6 +72,7 @@
         li: li,
         areas: (pub.dataset.areas || "").split(",").filter(Boolean),
         type: pub.dataset.type,
+        icore: pub.dataset.icore,
         text: normalize(text),
       };
     });
@@ -98,6 +100,7 @@
       var terms = normalize(state.q).split(" ").filter(Boolean);
       var shown = 0;
       var shownByType = { journal: 0, conference: 0, review: 0, report: 0 };
+      var shownIcore = 0;
 
       items.forEach(function (it) {
         var matchesArea =
@@ -107,7 +110,8 @@
           });
         var ok =
           matchesArea &&
-          (state.type === "all" || it.type === state.type) &&
+          (state.type === "all" ||
+            (state.type === "astar" ? it.icore === "astar" : it.type === state.type)) &&
           terms.every(function (t) {
             return it.text.indexOf(t) !== -1;
           });
@@ -115,6 +119,7 @@
         if (ok) {
           shown++;
           if (Object.prototype.hasOwnProperty.call(shownByType, it.type)) shownByType[it.type]++;
+          if (it.icore === "astar") shownIcore++;
         }
       });
 
@@ -130,6 +135,7 @@
       Object.keys(typeCountEls).forEach(function (type) {
         if (typeCountEls[type]) typeCountEls[type].textContent = shownByType[type];
       });
+      if (icoreCountEl) icoreCountEl.textContent = shownIcore;
       emptyEl.hidden = shown !== 0;
 
       setPressed(areaChips, state.area, "data-filter-area");

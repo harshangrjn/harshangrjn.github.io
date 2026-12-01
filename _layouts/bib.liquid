@@ -26,6 +26,7 @@
   {% endif %}
   data-areas="{{ areas_clean }}"
   data-type="{{ pubtype }}"
+  data-icore="{{ entry.icore | default: '' }}"
   data-year="{{ entry.year }}"
   data-search-authors="{{ author_search | normalize_whitespace | escape }}"
 >
