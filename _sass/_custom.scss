@@ -1944,22 +1944,65 @@ svg.research-area-icon-svg {
 /* Software page                                                              */
 /* -------------------------------------------------------------------------- */
 
-.sw-grid {
+.sw-groups {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
   align-items: start;
 }
 
+.sw-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sw-group {
+  padding: 1.15rem;
+  background: color-mix(in srgb, var(--area) 3%, var(--hn-surface));
+  border: 1px solid var(--hn-border);
+  border-top: 4px solid var(--area);
+  border-radius: var(--hn-radius);
+}
+
+.sw-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.sw-group-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 2vw, 1.35rem);
+  line-height: 1.2;
+
+  a {
+    color: var(--hn-text);
+
+    &:hover {
+      color: var(--area);
+    }
+  }
+}
+
+.sw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
 .sw-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  min-height: 0;
+  min-height: 100%;
   padding: 1rem;
   background: var(--hn-surface);
   border: 1px solid var(--hn-border);
-  border-top: 3px solid var(--area);
   border-radius: var(--hn-radius);
   transition:
     box-shadow 0.25s var(--hn-ease),
@@ -1989,8 +2032,15 @@ svg.research-area-icon-svg {
   a {
     color: var(--hn-text);
 
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
     &:hover {
-      color: var(--area);
+      color: var(--hn-text);
     }
   }
 }
@@ -2012,14 +2062,11 @@ svg.research-area-icon-svg {
   border-top: 1px solid var(--hn-border);
 
   .pub-link {
+    position: relative;
+    z-index: 2;
     padding: 0.32rem 0.46rem;
     font-size: 0.69rem;
   }
-}
-
-.sw-card .area-chip {
-  padding: 0.28rem 0.46rem;
-  font-size: 0.65rem;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -3323,8 +3370,28 @@ a.people-name {
     position: static;
   }
 
-  .sw-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .sw-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sw-column {
+    display: contents;
+  }
+
+  .sw-group--optimization {
+    order: 1;
+  }
+
+  .sw-group--power {
+    order: 2;
+  }
+
+  .sw-group--networks {
+    order: 3;
+  }
+
+  .sw-group--quantum {
+    order: 4;
   }
 }
 
@@ -3336,6 +3403,16 @@ a.people-name {
 
   .sw-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sw-group {
+    padding: 1rem;
+  }
+
+  .sw-group-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
   }
 
   .section {

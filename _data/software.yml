@@ -5,6 +5,7 @@
 
 - name: Alpine.jl
   featured: true
+  category: optimization
   tagline: Global solver for nonconvex mixed-integer nonlinear programs
   area: global
   github: https://github.com/lanl-ansi/Alpine.jl
@@ -18,6 +19,7 @@
 
 - name: Juniper.jl
   featured: true
+  category: optimization
   tagline: Nonlinear branch-and-bound for nonconvex MINLPs
   area: global
   github: https://github.com/lanl-ansi/Juniper.jl
@@ -31,6 +33,7 @@
 
 - name: LaplacianOpt.jl
   featured: false
+  category: networks
   tagline: Optimizing weighted graph Laplacians
   area: networks
   github: https://github.com/harshangrjn/LaplacianOpt.jl
@@ -41,6 +44,7 @@
 
 - name: PowerModelsONM.jl
   featured: true
+  category: power
   tagline: Optimal operation of resilient networked microgrids
   area: resilience
   github: https://github.com/lanl-ansi/PowerModelsONM.jl
@@ -57,6 +61,7 @@
 
 - name: QuantumCircuitOpt.jl
   featured: true
+  category: quantum
   tagline: Provably optimal quantum circuit design via discrete optimization
   area: quantum
   github: https://github.com/harshangrjn/QuantumCircuitOpt.jl

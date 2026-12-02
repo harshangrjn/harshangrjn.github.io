@@ -12,23 +12,57 @@ lede: >
 description: Open-source research software by Harsha Nagarajan — Alpine.jl, Juniper.jl, PowerModelsONM.jl, QuantumCircuitOpt.jl, and LaplacianOpt.jl.
 ---
 
-<div class="sw-grid">
-  {% for sw in site.data.software %}
-    <article class="sw-card area-accent--{{ sw.area }} reveal" id="{{ sw.name | slugify }}">
-      <header class="sw-head">
-        <h2 class="sw-name"><a href="{{ sw.github }}">{{ sw.name }}</a></h2>
-        {% assign area = site.data.research_areas | where: 'id', sw.area | first %}
-        {% if area %}
-          <a class="area-chip area-chip--{{ sw.area }}" href="{{ '/research/' | relative_url }}#{{ sw.area }}">{{ area.short }}</a>
-        {% endif %}
-      </header>
-      <p class="sw-tagline">{{ sw.tagline }}</p>
+{% assign software_columns = 'optimization,networks|power,quantum' | split: '|' %}
+<div class="sw-groups">
+  {% for software_column in software_columns %}
+    {% assign software_groups = software_column | split: ',' %}
+    <div class="sw-column">
+      {% for group_id in software_groups %}
+        {% case group_id %}
+          {% when 'optimization' %}
+            {% assign group_title = 'Optimization Software' %}
+            {% assign group_area = 'optimization' %}
+            {% assign group_anchor = 'optimization' %}
+          {% when 'power' %}
+            {% assign group_title = 'Power Grid Optimization' %}
+            {% assign group_area = 'resilience' %}
+            {% assign group_anchor = 'resilience' %}
+          {% when 'networks' %}
+            {% assign group_title = 'Networks & Control' %}
+            {% assign group_area = 'networks' %}
+            {% assign group_anchor = 'networks' %}
+          {% when 'quantum' %}
+            {% assign group_title = 'Quantum' %}
+            {% assign group_area = 'quantum' %}
+            {% assign group_anchor = 'quantum' %}
+        {% endcase %}
+        {% assign group_software = site.data.software | where: 'category', group_id %}
 
-      <div class="sw-links">
-        {% for link in sw.links %}
-          <a class="pub-link" href="{{ link.url | relative_url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</a>
-        {% endfor %}
-      </div>
-    </article>
+        <section class="sw-group sw-group--{{ group_id }} area-accent--{{ group_area }} reveal" aria-labelledby="software-{{ group_id }}">
+          <header class="sw-group-head">
+            <h2 id="software-{{ group_id }}" class="sw-group-title">
+              <a href="{{ '/research/' | relative_url }}#{{ group_anchor }}">{{ group_title }}</a>
+            </h2>
+          </header>
+
+          <div class="sw-grid">
+            {% for sw in group_software %}
+              <article class="sw-card area-accent--{{ sw.area }}" id="{{ sw.name | slugify }}">
+                <header class="sw-head">
+                  <h3 class="sw-name"><a href="{{ sw.github }}">{{ sw.name }}</a></h3>
+                </header>
+                <p class="sw-tagline">{{ sw.tagline }}</p>
+
+                <div class="sw-links">
+                  {% for link in sw.links %}
+                    <a class="pub-link" href="{{ link.url | relative_url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</a>
+                  {% endfor %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
   {% endfor %}
 </div>
