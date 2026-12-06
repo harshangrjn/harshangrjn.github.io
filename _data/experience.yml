@@ -9,9 +9,9 @@ professional:
     icon: fa-solid fa-flask
     current: true
     roles:
-      - title: Staff Scientist-3
+      - title: Staff Scientist III
         dates: July 2022 – present
-      - title: Staff Scientist-2
+      - title: Staff Scientist II
         dates: March 2017 – June 2022
     summary: Led and co-led research programs in global, stochastic, robust, and learning-augmented optimization for energy networks and quantum computing.
 
